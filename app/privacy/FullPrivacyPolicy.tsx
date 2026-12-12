@@ -1,9 +1,8 @@
 import { LegalLayout, Sec, Sub, Ul, PH, A } from "@/components/LegalLayout";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
-// Full app privacy policy — shown once APP_LAUNCHED is true. Still a draft:
-// fill the [PLACEHOLDERS] and have an attorney review before the app ships.
-const LAST_UPDATED = "[LAST_UPDATED — fill before publishing]";
+// Full app privacy policy, served on /privacy.
+const LAST_UPDATED = "12 December 2026";
 
 const TOC = [
   { id: "who-we-are",      label: "Who we are" },
@@ -39,15 +38,15 @@ export function FullPrivacyPolicy() {
         <p>
           Woozly is a location-based social app that lets adults discover people and places around
           them by dropping intent-based "plants" and leaving "notes." Woozly is operated by{" "}
-          <PH>[COMPANY_LEGAL_NAME]</PH>, registered at <PH>[REGISTERED_ADDRESS]</PH>.
+          a solo developer, not a registered company.
         </p>
         <p>
           This policy applies to the Woozly iOS app and the website at{" "}
           <A href={SITE_URL}>{SITE_URL}</A>.
         </p>
         <p>
-          Data controller: <PH>[COMPANY_LEGAL_NAME]</PH>. Privacy contact:{" "}
-          <PH>[PRIVACY_DPO_EMAIL — e.g. privacy@woozlyai.app]</PH>.
+          Data controller: the Woozly developer, an individual. Privacy contact:{" "}
+          <A href="mailto:support@woozlyai.app">support@woozlyai.app</A>.
         </p>
       </Sec>
 
@@ -55,9 +54,8 @@ export function FullPrivacyPolicy() {
       <Sec id="data-collected" title="2. Data we collect">
         <Sub title="Authentication">
           <Ul items={[
-            "Phone number — used for one-time-passcode verification via Firebase Authentication.",
             "Email address — if you sign in with Google or Apple, we receive your email from their OAuth flow.",
-            "Firebase UID — a unique identifier assigned to your account by Firebase.",
+            "Account ID — an internal identifier we create for your account, linked to your Google or Apple sign-in.",
           ]} />
         </Sub>
 
@@ -114,7 +112,7 @@ export function FullPrivacyPolicy() {
           <Ul items={[
             "Device model and OS version.",
             "Push notification token (Firebase Cloud Messaging) — to deliver notifications.",
-            "Crash reports and error logs via Sentry.",
+            "Crash reports via Sentry, and error logs sent to our backend and internal alerts (Slack). Error logs may include your account ID.",
           ]} />
         </Sub>
 
@@ -128,7 +126,6 @@ export function FullPrivacyPolicy() {
 
         <Sub title="Usage data">
           <p>
-            Anonymised analytics on feature usage to understand how to improve the product.
             We do not use third-party ad-tech analytics platforms. We do not collect advertising
             identifiers (IDFA/GAID).
           </p>
@@ -297,10 +294,12 @@ export function FullPrivacyPolicy() {
             </thead>
             <tbody className="divide-y divide-line">
               {[
-                ["Firebase / Google",   "Phone auth, push notifications (FCM), crash analytics",            "USA"],
+                ["Firebase / Google",   "Push notifications (FCM)",                                          "USA"],
                 ["Supabase",            "Primary database (Postgres), real-time subscriptions",              "USA / EU"],
                 ["Cloudflare R2",       "Media storage (profile photos, note images)",                       "USA / EU"],
-                ["Redis",               "Ephemeral place presence (TTL-based)",                              "USA"],
+                ["Hetzner",             "Hosting for our API server and Redis (place presence, TTL-based)",  "EU"],
+                ["Slack",               "Internal error alerts (error text, may include account ID)",        "USA"],
+                ["Qonversion",          "Subscription entitlement management",                               "USA"],
                 ["Groq",                "AI inference — compatibility scores, openers",                      "USA"],
                 ["OpenAI",              "AI inference — compatibility scores, vibe summaries",               "USA"],
                 ["RevenueCat",          "Subscription entitlement management",                               "USA"],
@@ -326,33 +325,30 @@ export function FullPrivacyPolicy() {
       <Sec id="retention" title="10. Data retention & deletion">
         <Sub title="While your account is active">
           <p>
-            We retain your profile, plants, notes, matches, and usage data while your account
-            is active and as needed to provide the service.
+            We keep your profile, plants, notes, matches, and usage data while your account is active.
           </p>
         </Sub>
-        <Sub title="Account deletion — your right to erasure">
+        <Sub title="Account deletion">
           <p>
             You can delete your account at any time: <strong>Settings → Delete Account</strong>.
-            When you delete your account:
+            When you delete it, we delete:
           </p>
           <Ul items={[
-            "Your profile, plants, notes, messages, and matches are deleted from our Supabase database within 30 days.",
-            "Profile photos and note images are purged from Cloudflare R2 within 30 days.",
-            "Your place presence data is cleared from Redis immediately.",
-            "Your Firebase user record is deleted, invalidating all sessions.",
-            "RevenueCat entitlement records are deleted. Your App Store subscription must be cancelled separately through Apple.",
+            "Your profile, plants, notes, messages, and matches from our database.",
+            "Your profile photos and note images from Cloudflare R2.",
+            "Your place presence, which is also held only briefly in Redis.",
+            "Your sign-in records and your subscription entitlement records.",
           ]} />
-        </Sub>
-        <Sub title="What we may retain after deletion">
-          <Ul items={[
-            "Anonymised, non-identifiable churn or product feedback data — this cannot be re-linked to you.",
-            "Legal and fraud records where required by applicable law (e.g., records of a ban resulting from a law-enforcement request).",
-            "Sentry crash reports that do not contain personal identifiers (anonymised stack traces).",
-          ]} />
-        </Sub>
-        <Sub title="Inactive accounts">
           <p>
-            <PH>[DEFINE_INACTIVE_ACCOUNT_PERIOD — e.g. "Accounts inactive for 24 months may be deleted after notice"]</PH>
+            We do not keep your data after deletion. Your App Store subscription must be cancelled
+            separately through Apple.
+          </p>
+        </Sub>
+        <Sub title="Crash reports and error logs">
+          <p>
+            Crash reports in Sentry and error logs in our internal alerts are kept for as long as
+            those services retain them. They can include your account ID. We aim to keep message
+            contents out of them.
           </p>
         </Sub>
       </Sec>
@@ -374,7 +370,7 @@ export function FullPrivacyPolicy() {
           <><strong>Lodge a complaint:</strong> if you are in the EEA or UK, you have the right to lodge a complaint with your local data protection supervisory authority.</>,
         ]} />
         <p>
-          To exercise any right, contact <PH>[PRIVACY_DPO_EMAIL]</PH> or{" "}
+          To exercise any right, contact <A href="mailto:support@woozlyai.app">support@woozlyai.app</A> or{" "}
           <A href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</A>. We respond within 30 days
           (or as required by applicable law). We may need to verify your identity before
           fulfilling a request.
@@ -415,7 +411,7 @@ export function FullPrivacyPolicy() {
             "Right to non-discrimination: we will not discriminate against you for exercising your rights.",
           ]} />
           <p>
-            Submit requests to <PH>[PRIVACY_DPO_EMAIL]</PH> or{" "}
+            Submit requests to <A href="mailto:support@woozlyai.app">support@woozlyai.app</A> or{" "}
             <A href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</A>.
           </p>
         </Sub>
@@ -437,7 +433,7 @@ export function FullPrivacyPolicy() {
           "An adequacy decision by the European Commission or UK ICO, where applicable.",
         ]} />
         <p>
-          <PH>[ATTORNEY REVIEW REQUIRED: Confirm transfer mechanisms with each processor listed in Section 9. SCCs and adequacy decisions must be kept current.]</PH>
+          Our processors are based in the USA and the EU. Where data goes to the USA, we rely on the processors' standard contractual clauses.
         </p>
       </Sec>
 
@@ -449,7 +445,7 @@ export function FullPrivacyPolicy() {
         </p>
         <p>
           If you are a parent or guardian and believe your child has created an account, please
-          contact us at <PH>[SAFETY_EMAIL — e.g. safety@woozlyai.app]</PH>. We will delete the
+          contact us at <A href="mailto:support@woozlyai.app">support@woozlyai.app</A>. We will delete the
           account and all associated data promptly.
         </p>
         <p>
@@ -469,7 +465,7 @@ export function FullPrivacyPolicy() {
         ]} />
         <p>
           No system is 100% secure. If you discover a security vulnerability, please report it
-          responsibly to <PH>[PRIVACY_DPO_EMAIL]</PH>. We investigate all reports.
+          responsibly to <A href="mailto:support@woozlyai.app">support@woozlyai.app</A>. We investigate all reports.
         </p>
       </Sec>
 
@@ -482,19 +478,17 @@ export function FullPrivacyPolicy() {
         </p>
         <p>
           The date at the top of this page shows when it was last updated. We keep a changelog of
-          material changes. <PH>[ADD_CHANGELOG_LINK_OR_REMOVE]</PH>
+          material changes. 
         </p>
       </Sec>
 
       {/* 17 */}
-      <Sec id="contact" title="17. Contact & DPO">
+      <Sec id="contact" title="17. Contact">
         <p>Questions, data requests, or concerns about this policy:</p>
         <p>
-          <PH>[COMPANY_LEGAL_NAME]</PH>
+          Woozly (solo developer, no registered company)
           <br />
-          <PH>[REGISTERED_ADDRESS]</PH>
-          <br />
-          Privacy / DPO contact: <PH>[PRIVACY_DPO_EMAIL]</PH>
+          Privacy contact: <A href="mailto:support@woozlyai.app">support@woozlyai.app</A>
           <br />
           General: <A href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</A>
         </p>

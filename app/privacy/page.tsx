@@ -5,7 +5,7 @@ import { FullPrivacyPolicy } from "./FullPrivacyPolicy";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Woozly handles your data. Right now we only collect waitlist emails.",
+  description: "How Woozly handles your data: location, messages, profiles, and account deletion.",
 };
 
 const LAST_UPDATED = "9 October 2026";
@@ -93,5 +93,5 @@ function WaitlistPrivacy() {
 }
 
 export default function PrivacyPage() {
-  return APP_LAUNCHED ? <FullPrivacyPolicy /> : <WaitlistPrivacy />;
+  return <FullPrivacyPolicy />;
 }
