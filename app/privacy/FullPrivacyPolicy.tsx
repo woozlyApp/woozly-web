@@ -299,7 +299,6 @@ export function FullPrivacyPolicy() {
                 ["Cloudflare R2",       "Media storage (profile photos, note images)",                       "USA / EU"],
                 ["Hetzner",             "Hosting for our API server and Redis (place presence, TTL-based)",  "EU"],
                 ["Slack",               "Internal error alerts (error text, may include account ID)",        "USA"],
-                ["Qonversion",          "Subscription entitlement management",                               "USA"],
                 ["Groq",                "AI inference — compatibility scores, openers",                      "USA"],
                 ["OpenAI",              "AI inference — compatibility scores, vibe summaries",               "USA"],
                 ["RevenueCat",          "Subscription entitlement management",                               "USA"],
