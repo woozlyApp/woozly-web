@@ -112,7 +112,8 @@ export function FullPrivacyPolicy() {
           <Ul items={[
             "Device model and OS version.",
             "Push notification token (Firebase Cloud Messaging) — to deliver notifications.",
-            "Crash reports via Sentry, and error logs sent to our backend and internal alerts (Slack). Error logs may include your account ID.",
+            "Error logs from our API server, sent to Sentry and to our internal alerts (Slack). Error logs may include your account ID.",
+            "Product analytics via PostHog: events such as sign-up, sign-in, plant dropped, swipes, and app opens, linked to your account ID with profile traits (age, gender, city, plan). Session replay is off.",
           ]} />
         </Sub>
 
@@ -303,7 +304,8 @@ export function FullPrivacyPolicy() {
                 ["OpenAI",              "AI inference — compatibility scores, vibe summaries",               "USA"],
                 ["RevenueCat",          "Subscription entitlement management",                               "USA"],
                 ["Apple",               "In-app purchase, Sign in with Apple, push delivery",               "USA"],
-                ["Sentry",              "Crash reporting, error monitoring",                                  "USA"],
+                ["Sentry",              "Error monitoring for our API server",                                  "USA"],
+                ["PostHog",             "Product analytics: app events and profile traits, linked to your account ID",      "USA"],
                 ["Google Places API",   "Place search and metadata",                                         "USA"],
               ].map(([p, u, l]) => (
                 <tr key={p}>
@@ -339,8 +341,8 @@ export function FullPrivacyPolicy() {
             "Your sign-in records and your subscription entitlement records.",
           ]} />
           <p>
-            We do not keep your data after deletion. Your App Store subscription must be cancelled
-            separately through Apple.
+            We do not keep your data after deletion, and we do not keep backups of deleted accounts.
+            Your App Store subscription must be cancelled separately through Apple.
           </p>
         </Sub>
         <Sub title="Crash reports and error logs">
