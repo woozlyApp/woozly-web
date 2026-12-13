@@ -37,7 +37,7 @@ export function FullPrivacyPolicy() {
       <Sec id="who-we-are" title="1. Who we are">
         <p>
           Woozly is a location-based social app that lets adults discover people and places around
-          them by dropping intent-based "plants" and leaving "notes." Woozly is operated by{" "}
+          them by checking in at places and leaving "notes." Woozly is operated by{" "}
           a solo developer, not a registered company.
         </p>
         <p>
@@ -79,7 +79,7 @@ export function FullPrivacyPolicy() {
             full details and your controls.
           </p>
           <Ul items={[
-            "Foreground (precise GPS): while the app is open, to show nearby places and people, and to pin your plants.",
+            "Foreground (precise GPS): while the app is open, to show nearby places and people, and to check you in at places.",
             "Background (Always): only to geofence auto-leave — detecting when you walk away from a place so you are removed automatically without needing to tap.",
           ]} />
         </Sub>
@@ -95,7 +95,7 @@ export function FullPrivacyPolicy() {
 
         <Sub title="Social graph">
           <Ul items={[
-            "Likes (waters) given and received, matches, super likes.",
+            "Likes given and received, matches, super likes.",
             "Blocked users list and reports filed.",
           ]} />
         </Sub>
@@ -137,8 +137,8 @@ export function FullPrivacyPolicy() {
       <Sec id="how-we-use" title="3. How we use your data">
         <Ul items={[
           "Account creation, authentication, and maintenance.",
-          "Showing your plant to nearby users who have also dropped a plant (double opt-in discovery).",
-          "Surfacing nearby plants and places to you.",
+          "Showing your check-in to nearby users who have also checked in (double opt-in discovery).",
+          "Surfacing nearby check-ins and places to you.",
           "Delivering messages, push notifications, and in-app alerts.",
           "Computing AI compatibility scores between users at the same place (see Section 8).",
           "Generating Vibe Check summaries of a place's crowd (Premium, see Section 8).",
@@ -203,7 +203,7 @@ export function FullPrivacyPolicy() {
       <Sec id="location" title="6. Location data">
         <Sub title="How we use location">
           <Ul items={[
-            "Foreground: GPS coordinates to pin your plant at your current position, find nearby places, surface nearby people's plants, and show presence at a place.",
+            "Foreground: GPS coordinates to check you in at your current position, find nearby places, surface nearby people's check-ins, and show presence at a place.",
             "Background (geofencing only): we monitor your position against the place you have joined. When you physically leave the geofence boundary, Woozly automatically removes you from the place. This is the only reason we use background location.",
           ]} />
         </Sub>
@@ -222,7 +222,7 @@ export function FullPrivacyPolicy() {
           <Ul items={[
             "\"Always\": enables all location features including auto-leave.",
             "\"While using\": enables foreground features; you must manually leave a place.",
-            "\"Never\": disables all proximity features. You will not be able to drop plants or join places.",
+            "\"Never\": disables all proximity features. You will not be able to check in or join places.",
           ]} />
         </Sub>
         <p>
@@ -259,8 +259,8 @@ export function FullPrivacyPolicy() {
           AI providers to generate these outputs.</strong>
         </p>
         <Ul items={[
-          <><strong>Compatibility scores:</strong> plant intent types and profile attributes (interests, goals) are sent to Groq and/or OpenAI to calculate live match scores between users at the same place.</>,
-          <><strong>Vibe Check (Premium):</strong> aggregated intent data from active plants at a place is sent to generate an AI summary of the place's crowd and energy.</>,
+          <><strong>Compatibility scores:</strong> check-in intent types and profile attributes (interests, goals) are sent to Groq and/or OpenAI to calculate live match scores between users at the same place.</>,
+          <><strong>Vibe Check (Premium):</strong> aggregated intent data from active check-ins at a place is sent to generate an AI summary of the place's crowd and energy.</>,
           <><strong>AI conversation openers:</strong> when a match is made, profile intent data is used to generate a suggested icebreaker. Free users receive 1 opener per conversation; Premium users receive unlimited.</>,
         ]} />
         <p>

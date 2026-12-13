@@ -108,7 +108,7 @@ export default function TermsPage() {
       <Sec id="ugc" title="5. User-generated content">
         <Sub title="You own your content">
           <p>
-            You retain ownership of the plants, notes, photos, and messages you create. By posting
+            You retain ownership of the check-ins, notes, photos, and messages you create. By posting
             content on Woozly, you grant us a non-exclusive, royalty-free, worldwide licence to
             store, reproduce, transmit, display, and distribute that content solely as necessary to
             operate and provide the service.
@@ -127,10 +127,10 @@ export default function TermsPage() {
             "Does not contain malware, scripts, or code intended to harm the service or other users.",
           ]} />
         </Sub>
-        <Sub title="Plants and notes">
+        <Sub title="Check-ins and notes">
           <p>
-            Plants (intent pins) and notes (sticky notes at places) are visible to other users who
-            are present at the same place. Do not post anything in a plant or note that you would
+            Check-ins and notes (sticky notes at places) are visible to other users who
+            are present at the same place. Do not post anything in a check-in or note that you would
             not want nearby strangers to see.
           </p>
         </Sub>
@@ -171,7 +171,7 @@ export default function TermsPage() {
         </Sub>
         <Sub title="(b) Reporting mechanism">
           <p>
-            Users can report any other user, plant, note, or message directly within the app at
+            Users can report any other user, check-in, note, or message directly within the app at
             any time. To report: tap the three-dot menu on the relevant content or profile →
             "Report." Reports are reviewed by our moderation team.
           </p>
@@ -197,8 +197,7 @@ export default function TermsPage() {
       <Sec id="subscriptions" title="8. Subscriptions & billing">
         <Sub title="Free tier">
           <p>
-            Woozly is free to download and use. The free tier includes joining places, dropping
-            plants (2 active, 3 per week), swiping the discovery deck (20 waters/day, 1 super
+            Woozly is free to download and use. The free tier includes joining places, swiping the discovery deck (20 likes/day, 1 super
             like/day), mutual matching, end-to-end encrypted text chat, and basic place features.
           </p>
         </Sub>
