@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "How to be a good neighbour on Woozly — the rules, the spirit, and what happens when things go wrong.",
 };
 
-const LAST_UPDATED = "[LAST_UPDATED — fill before publishing]";
+const LAST_UPDATED = "13 December 2026";
 
 const TOC = [
   { id: "spirit",     label: "The spirit of Woozly" },
@@ -100,7 +100,7 @@ export default function CommunityPage() {
           <p>
             Use the in-app report and block tools immediately. If you feel in immediate danger,
             contact local emergency services first. Then report to us at{" "}
-            <PH>[SAFETY_EMAIL — e.g. safety@woozlyai.app]</PH>.
+            support@woozlyai.app.
           </p>
         </Sub>
       </Sec>
@@ -239,7 +239,7 @@ export default function CommunityPage() {
       <Sec id="appeals" title="10. Appeals & contact">
         <p>
           If you believe your account was actioned in error, you can appeal by contacting us at{" "}
-          <PH>[SAFETY_EMAIL]</PH> or <A href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</A>{" "}
+          <A href="mailto:support@woozlyai.app">support@woozlyai.app</A>{" "}
           within 14 days of the action. Include your username/UID and the reason you believe
           the decision was wrong.
         </p>
@@ -250,7 +250,7 @@ export default function CommunityPage() {
         </p>
         <p>
           For safety emergencies, contact your local emergency services first. For non-emergency
-          safety concerns, reach us at <PH>[SAFETY_EMAIL]</PH>.
+          safety concerns, reach us at <A href="mailto:support@woozlyai.app">support@woozlyai.app</A>.
         </p>
 
         <div className="mt-6 rounded-xl bg-accent-pale px-6 py-5">
